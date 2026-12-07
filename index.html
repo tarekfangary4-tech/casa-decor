@@ -2,758 +2,340 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171614">
-  <meta name="description" content="CASA DECOR - بديل الخشب والرخام الحجري وPVC والشيبورد. اكتشف تشكيلاتنا واطلب مباشرة.">
-  <title>CASA DECOR | عالم الديكور العصري</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --dark: #171614;
-      --dark2: #22201d;
-      --gold: #c6a46a;
-      --cream: #f3eee5;
-      --muted: #a9a197;
-      --white: #fff;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--dark);
-      color: var(--cream);
-      font-family: 'Cairo', sans-serif;
-      line-height: 1.8;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(1160px, 92%);
-      margin: auto;
-    }
-
-    header {
-      background: rgba(23,22,20,.97);
-      border-bottom: 1px solid rgba(198,164,106,.2);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .navbar {
-      min-height: 88px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-
-    .brand-mark {
-      width: 62px;
-      height: 62px;
-      flex-shrink: 0;
-    }
-
-    .brand-name {
-      font-family: 'Manrope', sans-serif;
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: var(--gold);
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 3px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      font-size: 14px;
-    }
-
-    nav a:hover { color: var(--gold); }
-
-    .menu-btn {
-      display: none;
-      background: none;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 22px;
-    }
-
-    .hero {
-      min-height: 560px;
-      display: flex;
-      align-items: center;
-      background:
-        radial-gradient(ellipse at 15% 30%, rgba(198,164,106,.15), transparent 45%),
-        linear-gradient(115deg, #171614, #29241e);
-      border-bottom: 1px solid rgba(198,164,106,.15);
-    }
-
-    .hero-content {
-      max-width: 750px;
-      padding: 90px 0;
-    }
-
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: 3px;
-      font-family: 'Manrope', sans-serif;
-      font-size: 13px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(36px, 6vw, 68px);
-      line-height: 1.35;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span { color: var(--gold); }
-
-    .hero p {
-      color: #c5bdb1;
-      font-size: 17px;
-      max-width: 600px;
-      margin-bottom: 30px;
-    }
-
-    .btn {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 9px;
-      padding: 12px 25px;
-      border-radius: 5px;
-      font-family: inherit;
-      font-weight: 700;
-      transition: .25s;
-      cursor: pointer;
-      border: 1px solid var(--gold);
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #171614;
-    }
-
-    .btn-gold:hover {
-      background: #dfc18c;
-      transform: translateY(-3px);
-    }
-
-    .btn-outline {
-      color: var(--gold);
-      background: transparent;
-    }
-
-    .btn-outline:hover {
-      background: var(--gold);
-      color: var(--dark);
-    }
-
-    section { padding: 85px 0; }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-heading .eyebrow { margin-bottom: 8px; }
-
-    .section-heading h2 {
-      font-size: clamp(27px, 4vw, 39px);
-      color: var(--cream);
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
-    .about {
-      background: #1d1b18;
-      text-align: center;
-    }
-
-    .about-text {
-      max-width: 780px;
-      margin: auto;
-      color: #c4bbae;
-      font-size: 16px;
-    }
-
-    .catalog-section { background: var(--dark); }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
-    }
-
-    .catalog-card {
-      background: var(--dark2);
-      border: 1px solid rgba(198,164,106,.23);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: .3s;
-    }
-
-    .catalog-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold);
-    }
-
-    .catalog-art {
-      height: 210px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #594532, #211d19);
-    }
-
-    .catalog-art.wood {
-      background: repeating-linear-gradient(90deg,#39291e 0 18px,#503a2a 19px 23px,#2c211a 24px 35px);
-    }
-
-    .catalog-art.chip {
-      background: linear-gradient(130deg,#78604a,#34271e 55%,#8d765d);
-    }
-
-    .catalog-art.stone {
-      background: linear-gradient(135deg,#d1c6b6,#77736d 45%,#d7cabb);
-    }
-
-    .catalog-art.pvc {
-      background: linear-gradient(135deg,#e5ded1,#aaa397 50%,#f0e8dc);
-    }
-
-    .catalog-art::after {
-      content: "CASA DECOR";
-      font-family: 'Manrope', sans-serif;
-      font-size: clamp(22px, 4vw, 38px);
-      font-weight: 800;
-      letter-spacing: 4px;
-      color: rgba(255,255,255,.8);
-      text-shadow: 0 3px 15px #000;
-    }
-
-    .catalog-info { padding: 24px; }
-
-    .catalog-info h3 {
-      font-size: 22px;
-      color: var(--gold);
-      margin-bottom: 7px;
-    }
-
-    .catalog-info p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 20px;
-    }
-
-    .catalog-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .catalog-actions .btn {
-      font-size: 13px;
-      padding: 9px 16px;
-    }
-
-    .features {
-      background: #211f1b;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .feature {
-      padding: 28px 20px;
-      border: 1px solid rgba(198,164,106,.2);
-      border-radius: 10px;
-      text-align: center;
-      background: #27241f;
-    }
-
-    .feature-icon {
-      color: var(--gold);
-      font-size: 34px;
-      margin-bottom: 10px;
-    }
-
-    .feature h3 { margin-bottom: 8px; }
-
-    .feature p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .order-section { background: #1c1a17; }
-
-    .order-box {
-      max-width: 720px;
-      margin: auto;
-      padding: 35px;
-      background: #27241f;
-      border: 1px solid rgba(198,164,106,.3);
-      border-radius: 12px;
-    }
-
-    .order-box label {
-      display: block;
-      margin: 14px 0 6px;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .order-box input,
-    .order-box select,
-    .order-box textarea {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #51483a;
-      border-radius: 6px;
-      background: #191815;
-      color: white;
-      font-family: inherit;
-      font-size: 15px;
-      outline: none;
-    }
-
-    .order-box input:focus,
-    .order-box select:focus,
-    .order-box textarea:focus {
-      border-color: var(--gold);
-    }
-
-    .order-box textarea { min-height: 110px; resize: vertical; }
-
-    .order-box button {
-      width: 100%;
-      margin-top: 22px;
-      font-size: 16px;
-    }
-
-    .contact {
-      background: #c6a46a;
-      color: #171614;
-      text-align: center;
-    }
-
-    .contact h2 {
-      font-size: 30px;
-      margin-bottom: 10px;
-    }
-
-    .contact p { margin-bottom: 22px; }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 13px;
-    }
-
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 11px 18px;
-      border: 1px solid rgba(23,22,20,.5);
-      border-radius: 6px;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .contact-link:hover {
-      background: #171614;
-      color: var(--gold);
-    }
-
-    .social-icon {
-      width: 22px;
-      height: 22px;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    footer {
-      padding: 30px 0;
-      background: #11100f;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    footer strong { color: var(--gold); }
-
-    .floating-wa {
-      position: fixed;
-      bottom: 22px;
-      left: 20px;
-      z-index: 90;
-      width: 55px;
-      height: 55px;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #20bd65;
-      color: white;
-      box-shadow: 0 5px 20px #0008;
-    }
-
-    .floating-wa svg { width: 29px; height: 29px; }
-
-    @media(max-width: 760px) {
-      .navbar { min-height: 76px; }
-      .brand-mark { width: 52px; height: 52px; }
-      .brand-name { font-size: 21px; }
-
-      .menu-btn { display: block; }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 76px;
-        right: 0;
-        width: 100%;
-        padding: 20px 5%;
-        background: #1d1b18;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 14px;
-        border-bottom: 1px solid var(--gold);
-      }
-
-      nav.open { display: flex; }
-
-      .hero { min-height: 480px; }
-      .hero-content { padding: 65px 0; }
-      .hero p { font-size: 15px; }
-
-      section { padding: 65px 0; }
-
-      .catalog-grid { grid-template-columns: 1fr; }
-      .feature-grid { grid-template-columns: 1fr; }
-
-      .order-box { padding: 22px 17px; }
-      .contact-links { flex-direction: column; }
-      .contact-link { width: min(100%, 300px); justify-content: center; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171513">
+<title>CASA DECOR | كاسا ديكور</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#171513;
+  --panel:#211e1a;
+  --gold:#c9a66b;
+  --light:#eee5d7;
+  --muted:#b9afa1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--light);
+  font-family:'Cairo',Arial,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(23,21,19,.97);
+  border-bottom:1px solid #40372c;
+  padding:10px 4%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{
+  width:76px;height:65px;object-fit:contain;
+  border-radius:8px;
+}
+.brand-name{font-size:clamp(19px,4vw,31px);font-weight:800;color:var(--gold);letter-spacing:2px}
+.brand-sub{font-size:10px;letter-spacing:4px;color:#bdb5a9}
+.menu-btn{
+  border:1px solid var(--gold);color:var(--gold);
+  background:none;border-radius:12px;padding:12px 16px;
+  font-size:23px;cursor:pointer;
+}
+nav{
+  display:none;position:absolute;top:100%;right:0;width:100%;
+  background:#211e1a;padding:18px 5%;
+  border-bottom:1px solid #55452e;
+}
+nav.show{display:flex;flex-wrap:wrap;gap:20px}
+nav a{color:var(--light)}
+nav a:hover{color:var(--gold)}
+.hero{
+  min-height:490px;padding:80px 7%;
+  display:flex;align-items:center;
+  background:linear-gradient(90deg,rgba(0,0,0,.83),rgba(0,0,0,.35)),
+  url('images/wood_20cm_1.jpg') center/cover;
+}
+.hero-content{max-width:650px}
+.hero h1{font-size:clamp(34px,7vw,65px);color:var(--gold);margin:0 0 15px}
+.hero p{font-size:19px;line-height:2;color:#eee}
+.btn{
+  display:inline-block;padding:13px 25px;border-radius:9px;
+  background:var(--gold);color:#171513;font-weight:800;
+  margin:8px 5px;border:1px solid var(--gold);
+}
+.btn.outline{background:transparent;color:var(--gold)}
+section{padding:65px 5%}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:32px;color:var(--gold);margin:0}
+.section-title p{color:var(--muted)}
+.about{
+  max-width:900px;margin:auto;text-align:center;
+  color:var(--muted);font-size:18px;line-height:2.1;
+}
+.catalog-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;max-width:1150px;margin:auto;
+}
+.catalog-card{
+  overflow:hidden;border:1px solid #514332;
+  border-radius:20px;background:var(--panel);
+}
+.card-heading{
+  padding:23px 22px 8px;
+}
+.card-heading h3{color:var(--gold);font-size:25px;margin:0 0 7px}
+.card-heading p{color:var(--muted);margin:0;line-height:1.8}
+.samples{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;padding:15px 18px;
+}
+.sample{margin:0;min-width:0}
+.sample img{
+  width:100%;height:180px;object-fit:cover;
+  border-radius:10px;border:1px solid #554832;
+  display:block;background:#30271f;
+}
+.sample figcaption{
+  text-align:center;color:var(--gold);
+  font-size:13px;padding:7px 2px;
+}
+.card-actions{padding:10px 18px 22px;display:flex;gap:10px;flex-wrap:wrap}
+.card-actions .btn{flex:1;text-align:center;margin:0;min-width:115px}
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;max-width:1000px;margin:auto;
+}
+.feature{
+  background:var(--panel);border:1px solid #514332;
+  padding:22px 12px;border-radius:14px;text-align:center;
+}
+.feature b{color:var(--gold);display:block;font-size:19px}
+.feature span{color:var(--muted);font-size:14px}
+.contact-box{
+  max-width:750px;margin:auto;background:var(--panel);
+  border:1px solid #514332;border-radius:18px;
+  padding:28px;text-align:center;line-height:2;
+}
+.socials{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:20px}
+.social{
+  display:inline-flex;align-items:center;gap:9px;
+  border:1px solid #665238;border-radius:10px;
+  padding:10px 16px;color:var(--gold);
+}
+.social svg{width:23px;height:23px;fill:currentColor}
+footer{
+  border-top:1px solid #40372c;text-align:center;
+  padding:25px;color:var(--muted);line-height:2;
+}
+.float-wa{
+  position:fixed;bottom:24px;left:20px;z-index:30;
+  width:60px;height:60px;border-radius:50%;
+  display:grid;place-items:center;background:#20bd69;
+  box-shadow:0 5px 20px #0008;
+}
+.float-wa svg{width:34px;height:34px;fill:white}
+@media(max-width:650px){
+  .catalog-grid{grid-template-columns:1fr}
+  .hero{min-height:420px;padding:55px 7%}
+  .sample img{height:155px}
+  .features{grid-template-columns:1fr}
+  .brand img{width:58px;height:55px}
+  .brand-sub{letter-spacing:2px}
+}
+</style>
 </head>
-
 <body>
 
 <header>
-  <div class="container navbar">
-
-    <a href="#home" class="brand" aria-label="CASA DECOR">
-      <svg class="brand-mark" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M61 13C34 5 12 25 12 51C12 77 34 95 61 87C72 84 80 77 85 67"
-          stroke="#C6A46A" stroke-width="8" stroke-linecap="square"/>
-        <path d="M43 28H61C81 28 91 39 91 57C91 75 81 86 61 86H43V28Z"
-          stroke="#F3EEE5" stroke-width="6" fill="#171614"/>
-        <path d="M43 28V86" stroke="#C6A46A" stroke-width="5"/>
-      </svg>
-
-      <span>
-        <span class="brand-name">CASA DECOR</span>
-        <span class="brand-sub">MODERN INTERIORS</span>
-      </span>
-    </a>
-
-    <button class="menu-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
-
-    <nav id="mainNav">
-      <a href="#home">الرئيسية</a>
-      <a href="#about">من نحن</a>
-      <a href="#catalogs">الكتالوجات</a>
-      <a href="#features">مميزاتنا</a>
-      <a href="#order">اطلب منتجك</a>
-      <a href="#contact">تواصل معنا</a>
-    </nav>
-
-  </div>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="القائمة">☰</button>
+  <a class="brand" href="#home">
+    <img src="images/casa-decor-logo.jpg" alt="شعار كاسا ديكور">
+    <div>
+      <div class="brand-name">CASA DECOR</div>
+      <div class="brand-sub">MODERN INTERIORS</div>
+    </div>
+  </a>
+  <nav id="nav">
+    <a href="#home" onclick="toggleMenu()">الرئيسية</a>
+    <a href="#about" onclick="toggleMenu()">من نحن</a>
+    <a href="#catalogs" onclick="toggleMenu()">الكتالوجات</a>
+    <a href="#contact" onclick="toggleMenu()">تواصل معنا</a>
+  </nav>
 </header>
 
 <main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>CASA DECOR</h1>
+    <p>جمال التفاصيل يبدأ من اختيار الخامات المناسبة.
+      اكتشف تشكيلتنا من بديل الخشب وبديل الرخام والرخام الحجري والشيبورد.</p>
+    <a class="btn" href="#catalogs">اكتشف منتجاتنا</a>
+    <a class="btn outline" href="#contact">تواصل معنا</a>
+  </div>
+</section>
 
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="hero-content">
-        <div class="eyebrow">CASA DECOR · MODERN INTERIORS</div>
-        <h1>حوّل مساحتك إلى <span>تحفة فنية</span></h1>
-        <p>
-          اكتشف عالمًا من التصميمات العصرية مع تشكيلات بديل الخشب
-          والرخام الحجري وPVC والشيبورد. اختار التصميم المناسب لمساحتك
-          واطلبه مباشرة.
-        </p>
-        <a class="btn btn-gold" href="#catalogs">اكتشف الكتالوجات ←</a>
-        <a class="btn btn-outline" href="#order">اطلب الآن</a>
+<section id="about">
+  <div class="section-title">
+    <h2>من نحن</h2>
+    <p>CASA DECOR – جودة وأناقة في كل تفصيلة</p>
+  </div>
+  <div class="about">
+    نوفر مجموعة متنوعة من خامات الديكور والتشطيبات العصرية،
+    ونحرص على تقديم اختيارات متعددة تناسب مختلف الأذواق والمساحات.
+    تصفح الكتالوجات واختر التصميم المناسب لمشروعك.
+  </div>
+</section>
+
+<section id="catalogs">
+  <div class="section-title">
+    <h2>كتالوجات المنتجات</h2>
+    <p>شاهد عينات من المنتجات وافتح الكتالوج الكامل</p>
+  </div>
+
+  <div class="catalog-grid">
+
+    <article class="catalog-card">
+      <div class="card-heading">
+        <h3>بديل الخشب</h3>
+        <p>تشكيلات متنوعة من بديل الخشب بمقاسات وتصميمات مختلفة.</p>
       </div>
+      <div class="samples">
+        <figure class="sample">
+          <img src="images/wood_16cm_1.jpg" alt="بديل خشب 16 سم">
+          <figcaption>بديل خشب 16 سم</figcaption>
+        </figure>
+        <figure class="sample">
+          <img src="images/wood_16cm_2.jpg" alt="عينة بديل خشب 16 سم">
+          <figcaption>تصميم 16 سم</figcaption>
+        </figure>
+        <figure class="sample">
+          <img src="images/wood_20cm_1.jpg" alt="بديل خشب 20 سم">
+          <figcaption>بديل خشب 20 سم</figcaption>
+        </figure>
+        <figure class="sample">
+          <img src="images/wood_20cm_2.jpg" alt="عينة بديل خشب 20 سم">
+          <figcaption>تصميم 20 سم</figcaption>
+        </figure>
+      </div>
+      <div class="card-actions">
+        <a class="btn" href="catalogs/بديل الخشب كل المقاسات.pdf" target="_blank">تصفح الكتالوج</a>
+        <a class="btn outline" href="catalogs/بديل الخشب كل المقاسات.pdf" download>تحميل PDF</a>
+      </div>
+    </article>
+
+    <article class="catalog-card">
+      <div class="card-heading">
+        <h3>الشيبورد</h3>
+        <p>ألواح بتشطيبات وألوان متعددة لتناسب أعمال الديكور.</p>
+      </div>
+      <div class="samples">
+        <figure class="sample">
+          <img src="images/chipboard_1.jpg" alt="عينة شيبورد">
+          <figcaption>عينة شيبورد 1</figcaption>
+        </figure>
+        <figure class="sample">
+          <img src="images/chipboard_2.jpg" alt="عينة شيبورد">
+          <figcaption>عينة شيبورد 2</figcaption>
+        </figure>
+      </div>
+      <div class="card-actions">
+        <a class="btn" href="catalogs/الشيبورد.pdf" target="_blank">تصفح الكتالوج</a>
+        <a class="btn outline" href="catalogs/الشيبورد.pdf" download>تحميل PDF</a>
+      </div>
+    </article>
+
+    <article class="catalog-card">
+      <div class="card-heading">
+        <h3>الرخام الحجري</h3>
+        <p>اختيارات مميزة من الرخام الحجري لتفاصيل ديكور أنيقة.</p>
+      </div>
+      <div class="samples">
+        <figure class="sample">
+          <img src="images/stone_marble_1.jpg" alt="عينة رخام حجري">
+          <figcaption>عينة رخام حجري</figcaption>
+        </figure>
+      </div>
+      <div class="card-actions">
+        <a class="btn" href="catalogs/الرخام-الحجري.pdf" target="_blank">تصفح الكتالوج</a>
+        <a class="btn outline" href="catalogs/الرخام-الحجري.pdf" download>تحميل PDF</a>
+      </div>
+    </article>
+
+    <article class="catalog-card">
+      <div class="card-heading">
+        <h3>بديل الرخام PVC</h3>
+        <p>تصميمات رخامية عصرية تضيف لمسة مميزة للمكان.</p>
+      </div>
+      <div class="samples">
+        <figure class="sample">
+          <img src="images/pvc_1.jpg" alt="عينة بديل رخام PVC">
+          <figcaption>بديل رخام PVC</figcaption>
+        </figure>
+        <figure class="sample">
+          <img src="images/pvc_2.jpg" alt="عينة بديل رخام PVC">
+          <figcaption>تصميم PVC آخر</figcaption>
+        </figure>
+      </div>
+      <div class="card-actions">
+        <a class="btn" href="catalogs/الرخام-pvc.pdf" target="_blank">تصفح الكتالوج</a>
+        <a class="btn outline" href="catalogs/الرخام-pvc.pdf" download>تحميل PDF</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>لماذا CASA DECOR؟</h2>
+    <p>اختيارك يبدأ من هنا</p>
+  </div>
+  <div class="features">
+    <div class="feature"><b>تنوع المنتجات</b><span>اختيارات متعددة للتشطيبات والديكور</span></div>
+    <div class="feature"><b>جودة واهتمام</b><span>نهتم بالتفاصيل وجودة الخامات</span></div>
+    <div class="feature"><b>تواصل مباشر</b><span>استفسر عن المنتجات واطلب بسهولة</span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title">
+    <h2>تواصل معنا</h2>
+    <p>يسعدنا استقبال استفساراتكم وطلباتكم</p>
+  </div>
+  <div class="contact-box">
+    <h3 style="color:var(--gold)">CASA DECOR</h3>
+    <p>للاستفسار عن المنتجات والمقاسات والتوافر، تواصل معنا مباشرة.</p>
+    <div class="socials">
+      <a class="social" href="https://wa.me/201092493610" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6-3.5-8.3ZM12.1 21.6c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.9 1 1-3.8-.2-.4a9.7 9.7 0 1 1 8.2 4.7Zm5.3-7.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.6-.9-2.1-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.3 1.5.2 2 .1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/></svg>
+        واتساب
+      </a>
+      <a class="social" href="https://www.facebook.com/profile.php?id=61596798612286" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.3c0-3 1.8-4.7 4.5-4.7 1.3 0 2.6.2 2.6.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12H17l-.5 3.5h-2.8v8.4A12 12 0 0 0 24 12Z"/></svg>
+        فيسبوك
+      </a>
     </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">WHO WE ARE</div>
-        <h2>عن CASA DECOR</h2>
-      </div>
-      <p class="about-text">
-        في CASA DECOR نهتم بتوفير خامات الديكور والتشطيبات العصرية
-        التي تجمع بين الأناقة والتنوع. نوفر لك تشكيلات متعددة من
-        بديل الخشب وبديل الرخام والشيبورد والرخام الحجري،
-        مع إمكانية الطلب والتواصل المباشر معنا من أي مكان في مصر.
-      </p>
-    </div>
-  </section>
-
-  <section class="catalog-section" id="catalogs">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="eyebrow">OUR COLLECTIONS</div>
-        <h2>كتالوجات CASA DECOR</h2>
-        <p>تصفح مجموعاتنا واكتشف التصميمات والأكواد المتاحة.</p>
-      </div>
-
-      <div class="catalog-grid">
-
-        <article class="catalog-card">
-          <div class="catalog-art wood"></div>
-          <div class="catalog-info">
-            <h3>بديل الخشب</h3>
-            <p>تشكيلات متنوعة من تصميمات بديل الخشب بمقاسات مختلفة.</p>
-            <div class="catalog-actions">
-              <a class="btn btn-gold" href="catalogs/بديل الخشب كل المقاسات.pdf" target="_blank">تصفح الكتالوج</a>
-              <a class="btn btn-outline" href="catalogs/بديل الخشب كل المقاسات.pdf" download>تحميل PDF</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="catalog-card">
-          <div class="catalog-art chip"></div>
-          <div class="catalog-info">
-            <h3>الشيبورد</h3>
-            <p>اكتشف مجموعة ألوان وتصميمات الشيبورد المختلفة.</p>
-            <div class="catalog-actions">
-              <a class="btn btn-gold" href="catalogs/الشيبورد.pdf" target="_blank">تصفح الكتالوج</a>
-              <a class="btn btn-outline" href="catalogs/الشيبورد.pdf" download>تحميل PDF</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="catalog-card">
-          <div class="catalog-art stone"></div>
-          <div class="catalog-info">
-            <h3>الرخام الحجري</h3>
-            <p>تشكيلات الرخام الحجري بتصميمات وألوان متنوعة.</p>
-            <div class="catalog-actions">
-              <a class="btn btn-gold" href="catalogs/الرخام-الحجري.pdf" target="_blank">تصفح الكتالوج</a>
-              <a class="btn btn-outline" href="catalogs/الرخام-الحجري.pdf" download>تحميل PDF</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="catalog-card">
-          <div class="catalog-art pvc"></div>
-          <div class="catalog-info">
-            <h3>الرخام PVC</h3>
-            <p>مجموعة ألواح PVC marble بتصميمات عصرية وأنيقة.</p>
-            <div class="catalog-actions">
-              <a class="btn btn-gold" href="catalogs/الرخام-pvc.pdf" target="_blank">تصفح الكتالوج</a>
-              <a class="btn btn-outline" href="catalogs/الرخام-pvc.pdf" download>تحميل PDF</a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="features" id="features">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">WHY CASA DECOR</div>
-        <h2>لماذا تختارنا؟</h2>
-      </div>
-
-      <div class="feature-grid">
-        <div class="feature">
-          <div class="feature-icon">✦</div>
-          <h3>تنوع التصميمات</h3>
-          <p>تشكيلات متعددة تناسب مختلف الأذواق والمساحات.</p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">◇</div>
-          <h3>جودة واهتمام</h3>
-          <p>نهتم بتوفير منتجات مناسبة لاحتياجات عملائنا.</p>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">⌖</div>
-          <h3>تواصل مباشر</h3>
-          <p>اطلب واستفسر بسهولة من خلال التواصل المباشر معنا.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="order-section" id="order">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">ORDER YOUR PRODUCT</div>
-        <h2>اطلب منتجك الآن</h2>
-        <p>اكتب بياناتك واختار المنتج وسيتم فتح رسالة واتساب جاهزة.</p>
-      </div>
-
-      <form class="order-box" id="orderForm">
-
-        <label for="customerName">الاسم</label>
-        <input id="customerName" type="text" placeholder="اكتب اسمك" required>
-
-        <label for="customerPhone">رقم الهاتف</label>
-        <input id="customerPhone" type="tel" placeholder="رقم التواصل" required>
-
-        <label for="productType">نوع المنتج</label>
-        <select id="productType" required>
-          <option value="">اختر المنتج</option>
-          <option>بديل الخشب</option>
-          <option>الشيبورد</option>
-          <option>الرخام الحجري</option>
-          <option>الرخام PVC</option>
-        </select>
-
-        <label for="productCode">كود التصميم إن وجد</label>
-        <input id="productCode" type="text" placeholder="مثال: MD-1">
-
-        <label for="customerAddress">المحافظة والعنوان</label>
-        <input id="customerAddress" type="text" placeholder="اكتب المحافظة والعنوان">
-
-        <label for="customerNotes">تفاصيل إضافية</label>
-        <textarea id="customerNotes" placeholder="اكتب الكمية أو أي تفاصيل أخرى"></textarea>
-
-        <button class="btn btn-gold" type="submit">إرسال الطلب عبر واتساب</button>
-
-      </form>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="container">
-      <h2>تواصل مع CASA DECOR</h2>
-      <p>يسعدنا استقبال استفساراتك وطلباتك.</p>
-
-      <div class="contact-links">
-
-        <a class="contact-link" href="https://wa.me/201092493610" target="_blank">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-label="واتساب">
-            <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4ZM12.1 21.7c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 1 1 8.1 4.6Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.5-.7-2.5-1.3-3.5-3-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 1.9.8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/>
-          </svg>
-          واتساب: 01092493610
-        </a>
-
-        <a class="contact-link" href="https://www.facebook.com/profile.php?id=61596798612286" target="_blank">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-label="فيسبوك">
-            <path d="M24 12a12 12 0 1 0-13.875 11.85v-8.38H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.533-4.669 1.313 0 2.686.235 2.686.235v2.953h-1.513c-1.49 0-1.956.925-1.956 1.874V12h3.328l-.532 3.47h-2.796v8.38A12.003 12.003 0 0 0 24 12Z"/>
-          </svg>
-          صفحة فيسبوك CASA DECOR
-        </a>
-
-      </div>
-    </div>
-  </section>
-
+    <p style="color:var(--gold);margin-top:25px">واتساب: 01092493610</p>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="container">
-    <p>© <span id="year"></span> <strong>CASA DECOR</strong> — جميع الحقوق محفوظة.</p>
-    <p>MODERN INTERIORS · BETTER LIVING</p>
-  </div>
+  <strong style="color:var(--gold)">CASA DECOR</strong>
+  <div>جمال التفاصيل يصنع الفرق</div>
+  <div>جميع الحقوق محفوظة © CASA DECOR</div>
 </footer>
 
-<a class="floating-wa" href="https://wa.me/201092493610" target="_blank" aria-label="تواصل واتساب">
-  <svg viewBox="0 0 24 24" fill="currentColor">
-    <path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.5 4.1 1.6 5.9L.2 24l6.4-1.7a11.8 11.8 0 0 0 5.5 1.4h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.4ZM12.1 21.7c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.8 1 1-3.7-.2-.4a9.8 9.8 0 1 1 8.1 4.6Zm5.4-7.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.5-.7-2.5-1.3-3.5-3-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 1.9.8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4Z"/>
-  </svg>
+<a class="float-wa" href="https://wa.me/201092493610" target="_blank" aria-label="واتساب">
+<svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.1 1.6 5.9L.2 24l6.5-1.7a11.8 11.8 0 0 0 5.4 1.3h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.1-1.2-6-3.5-8.3ZM12.1 21.6c-1.7 0-3.4-.5-4.8-1.3l-.3-.2-3.9 1 1-3.8-.2-.4a9.7 9.7 0 1 1 8.2 4.7Z"/></svg>
 </a>
 
 <script>
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  const menuBtn = document.getElementById("menuBtn");
-  const mainNav = document.getElementById("mainNav");
-
-  menuBtn.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
-  });
-
-  mainNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => mainNav.classList.remove("open"));
-  });
-
-  document.getElementById("orderForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const name = document.getElementById("customerName").value.trim();
-    const phone = document.getElementById("customerPhone").value.trim();
-    const product = document.getElementById("productType").value;
-    const code = document.getElementById("productCode").value.trim();
-    const address = document.getElementById("customerAddress").value.trim();
-    const notes = document.getElementById("customerNotes").value.trim();
-
-    if (!name || !phone || !product) {
-      alert("من فضلك أكمل الاسم ورقم الهاتف ونوع المنتج.");
-      return;
-    }
-
-    const message =
-      "طلب جديد من موقع CASA DECOR%0A" +
-      "الاسم: " + encodeURIComponent(name) + "%0A" +
-      "الهاتف: " + encodeURIComponent(phone) + "%0A" +
-      "المنتج: " + encodeURIComponent(product) + "%0A" +
-      "كود التصميم: " + encodeURIComponent(code || "غير محدد") + "%0A" +
-      "العنوان: " + encodeURIComponent(address || "غير محدد") + "%0A" +
-      "تفاصيل إضافية: " + encodeURIComponent(notes || "لا يوجد");
-
-    window.open("https://wa.me/201092493610?text=" + message, "_blank");
-  });
+function toggleMenu(){
+  document.getElementById('nav').classList.toggle('show');
+}
 </script>
-
 </body>
 </html>
